@@ -1,41 +1,84 @@
-# Frame — Screenshot MVP
+# Frame — Screenshot extension for Dia & Chrome
 
-Capture the full visible page, with a curated smooth gradient background, continuous squircle-style corners, and a soft shadow. Everything runs locally; screenshots are never uploaded or stored by the extension.
+**An Arc-inspired screenshot workflow for the browser you use now.**
 
-## Load unpacked
+I kept hoping the next Dia update would bring the screenshot workflow I missed from Arc. Eventually, “maybe next update” got a little old. So I made a small extension to make my own screenshots a little nicer in the meantime.
 
-1. Open `chrome://extensions` in Chrome, or `dia://extensions` in Dia.
-2. Enable **Developer mode**, choose **Load unpacked**, and select this project folder.
-3. Pin **Frame — Screenshot** from the extensions menu.
-4. Open a regular website and click the toolbar icon, or press **Cmd+Shift+2** (Mac) / **Ctrl+Shift+2** (Windows/Linux).
-5. Use the **Copy** icon or the adjacent **Expand** icon. Expand toggles a full-window preview; **Escape** or the close button closes either view. The preview receives keyboard focus after appearing.
+Frame captures your visible tab, adds a background and an optional browser frame, and lets you copy or save a PNG. A small community project, built around a thing I wanted to use. If you’ve been missing that workflow too, I hope it helps.
 
-If the shortcut is occupied, assign it in `chrome://extensions/shortcuts` (Dia: `dia://extensions/shortcuts`). Reload the extension after changing its files.
+Works with **Dia Browser and Google Chrome**. No account, watermark, or screenshot uploads. Independent project; not affiliated with Dia, Arc, or The Browser Company.
 
-## MVP behavior
+![Frame screenshot editor with a pastel gradient, Mac Light frame, and styling controls](docs/images/02-editor.jpg)
 
-- Captures the entire visible tab viewport, not the full scrolling document or browser chrome.
-- Expanded view uses a large centered preview and a compact translucent glass dock along the bottom. Color, browser frame, padding, finish, Copy, Collapse, and Close share one row. On narrow screens the dock scrolls horizontally.
-- Starts as a compact top-right popover showing the screenshot, Copy/Expand icons, and a small close button. Copy image spans the compact header. A live color strip, Expand, and Close share the bottom row. No watermark is added. A short entrance animation suggests opening from the browser toolbar; reduced-motion preferences disable it. The page overlay cannot anchor to the exact browser toolbar icon location.
-- Expand the preview and drag the continuous color strip to move through nine designed gradients, from pearl and peach–rose through cyan–lavender and blue–violet to plum and midnight. Matching color stops interpolate together, with one subtle glow and no grain. The choice updates live and is remembered. Choose **Clean**, **Mac Light**, or **Mac Dark** beneath the background swatches. macOS uses a distinct 56 CSS pixel light Safari-style toolbar with traffic lights, pill-shaped control groups, centered address field, share, and tab icons. Choose Mac Light or Mac Dark independently of the background preset. The address field uses neutral text rather than your actual URL. The separate visual Style picker offers **Default**, **Glass**, and **Bezel**. Glass adds a translucent highlighted rim; Bezel adds a dark rim. Both sit outside the capture and work with any browser header. Background, browser frame, and finish choices are remembered locally.
-- Every frame uses the same output dimensions, reserving space for the browser toolbar. Clean centers the screenshot in that space; switching frames preserves screenshot size and aspect ratio.
-- Style changes repaint a display-sized canvas from the decoded capture without PNG encoding. Copy/download encodes at the original capture resolution, with a small per-preview export cache.
-- Curated background frame with Compact (24), Balanced (48, default), or Spacious (80) CSS pixels of padding. Padding is remembered locally and preserves the screenshot proportions. Export preserves the capture's native pixel resolution, including Retina displays.
-- Copy: **Cmd/Ctrl+C**, shows “Copied!” and closes after success.
-- Download (keyboard only): **Cmd/Ctrl+S**, saves `screenshot-YYYY-MM-DD-HHmmss.png`; keeps preview open.
-- Clicking the extension icon again closes an existing preview.
-- No region selection, resizing, zoom controls, or annotations in this MVP.
+## What you can do
 
-## Permissions and limitations
+- **Capture and copy quickly.** Click the extension icon or use a keyboard shortcut, then copy from the compact preview.
+- **Give screenshots a little breathing room.** Adjust the gradient background and choose small, medium, or large padding.
+- **Choose your frame.** Clean, Mac Light, or Mac Dark, with Default, Glass, or Bezel finishes.
+- **Keep the detail.** PNG exports preserve the capture’s native resolution, including Retina displays.
+- **Keep it local.** Screenshot processing happens on your computer. Only appearance preferences are saved.
 
-- `activeTab`: captures only after your explicit action.
-- `scripting`: injects the preview into the current page.
-- `clipboardWrite`: copies PNG images. No clipboard reading.
-- `storage`: remembers only the selected background, browser frame, and finish, never screenshots.
-- No broad host permissions, analytics, CDN dependencies, or build step. `overlay.css` is a public extension resource so the isolated preview can load its stylesheet.
-- Browser settings pages, the extension store, and other protected pages cannot host the preview. A `!` badge and toolbar tooltip explain a capture failure; try a normal website.
-- Clipboard writes may be unavailable on insecure HTTP pages or under browser policy. Download remains available with **Cmd/Ctrl+S**.
-- PNG corners use a continuous superellipse approximation of iOS-style curves, so the extreme corner pixels are clipped for styling.
+### A quick capture
+
+The compact preview puts Copy image and the background slider within reach. Open the editor when you want more control.
+
+![Compact Frame preview over a sample webpage, with Copy image and a background color slider](docs/images/01-compact.jpg)
+
+### Or a darker finish
+
+Switch the frame and background independently. Your appearance choices are remembered for the next capture.
+
+![Frame editor with a Mac Dark browser frame and a dark blue-purple background](docs/images/03-dark-frame.jpg)
+
+## Install in Dia or Chrome
+
+Frame is currently installed manually as an unpacked extension.
+
+1. [Download the source ZIP](https://github.com/abayoss/frame-screenshot-extension/archive/refs/heads/main.zip) and extract it. Keep the extracted folder somewhere permanent.
+2. Open `dia://extensions` in Dia or `chrome://extensions` in Chrome.
+3. Enable **Developer mode**, click **Load unpacked**, and select the extracted folder containing `manifest.json`.
+4. Pin **Frame — Screenshot** from the browser’s Extensions menu.
+5. Open a normal website and click the Frame icon.
+
+To update, replace the files in the same folder, click **Reload** on the extension card, and refresh your website tab.
+
+## Shortcuts
+
+| Action | Mac | Windows / Linux |
+| --- | --- | --- |
+| Capture visible tab | Cmd+Shift+2 | Ctrl+Shift+2 |
+| Copy PNG while preview is open | Cmd+C | Ctrl+C |
+| Save PNG while preview is open | Cmd+S | Ctrl+S |
+| Close preview | Escape | Escape |
+
+If the capture shortcut is already taken, change it at `dia://extensions/shortcuts` or `chrome://extensions/shortcuts`. Clicking the toolbar icon again also closes an existing preview.
+
+## Current limits
+
+This is an early MVP. It captures the **visible viewport**, with optional decorative browser chrome. It does not capture a full scrolling page or offer region selection, annotations, blur, or resizing.
+
+Browser settings, extension stores, and other protected pages cannot show the preview. Try a regular website if the icon shows a `!` badge. Clipboard writes can be unavailable on insecure HTTP pages or under browser policy; use Cmd/Ctrl+S to save a PNG instead.
+
+The page preview cannot anchor to the exact toolbar icon position. Rounded output corners intentionally clip the extreme corner pixels.
+
+## Privacy and permissions
+
+No analytics, external runtime services, remote code, or broad host permissions. Screenshots are processed in memory and are never uploaded or saved by the extension. Copy writes to your clipboard; Save downloads a file at your request.
+
+| Permission | Why Frame needs it |
+| --- | --- |
+| `activeTab` | Capture the active tab after you invoke Frame |
+| `scripting` | Show the local preview and controls on that tab |
+| `clipboardWrite` | Copy your PNG; no clipboard reading |
+| `storage` | Remember background, frame, finish, and padding preferences |
+
+The preview stylesheet is bundled as a web-accessible extension resource. Read the [privacy policy](store/PRIVACY.md) for details.
+
+## Feedback and contributions
+
+Missing that screenshot workflow too? [Share a bug or an idea](https://github.com/abayoss/frame-screenshot-extension/issues). For bugs, include your browser version, operating system, and steps to reproduce. Use sample content if you attach screenshots.
+
+The extension uses plain JavaScript, CSS, and Manifest V3, with no build step or external runtime dependencies. Small fixes and usability improvements are welcome.
 
 ## Validation
 
