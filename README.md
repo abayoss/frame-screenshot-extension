@@ -1,32 +1,30 @@
-# Frame — Screenshot extension for Dia & Chrome
+# Frame
 
-**An Arc-inspired screenshot workflow for the browser you use now.**
+A screenshot extension for Dia and Chrome, inspired by Arc.
 
-I kept hoping the next Dia update would bring the screenshot workflow I missed from Arc. Eventually, “maybe next update” got a little old. So I made a small extension to make my own screenshots a little nicer in the meantime.
+I missed taking screenshots in Arc and kept hoping a Dia update would bring something similar. After a few too many “maybe next update” moments, I built this.
 
-Frame captures your visible tab, adds a background and an optional browser frame, and lets you copy or save a PNG. A small community project, built around a thing I wanted to use. If you’ve been missing that workflow too, I hope it helps.
+Frame captures the visible part of a tab. You can add a gradient background, pick a browser frame, then copy or save the image. If you’ve been waiting for something like this too, give it a try.
 
-Works with **Dia Browser and Google Chrome**. No account, watermark, or screenshot uploads. Independent project; not affiliated with Dia, Arc, or The Browser Company.
+Everything runs locally. No account, watermark, or screenshot uploads.
+
+This is an independent project, with no affiliation to Dia, Arc, or The Browser Company.
 
 ![Frame screenshot editor with a pastel gradient, Mac Light frame, and styling controls](docs/images/02-editor.jpg)
 
-## What you can do
+## Features
 
-- **Capture and copy quickly.** Click the extension icon or use a keyboard shortcut, then copy from the compact preview.
-- **Give screenshots a little breathing room.** Adjust the gradient background and choose small, medium, or large padding.
-- **Choose your frame.** Clean, Mac Light, or Mac Dark, with Default, Glass, or Bezel finishes.
-- **Keep the detail.** PNG exports preserve the capture’s native resolution, including Retina displays.
-- **Keep it local.** Screenshot processing happens on your computer. Only appearance preferences are saved.
+- Capture from the toolbar or a keyboard shortcut.
+- Copy or save a PNG at the capture’s original resolution.
+- Adjust the background color and padding.
+- Choose Clean, Mac Light, or Mac Dark frames, with optional Glass or Bezel borders.
+- Save appearance preferences for your next capture.
 
-### A quick capture
-
-The compact preview puts Copy image and the background slider within reach. Open the editor when you want more control.
+The compact preview has a copy button and background slider. Open the editor for the other settings.
 
 ![Compact Frame preview over a sample webpage, with Copy image and a background color slider](docs/images/01-compact.jpg)
 
-### Or a darker finish
-
-Switch the frame and background independently. Your appearance choices are remembered for the next capture.
+You can change the frame and background separately. Here’s Mac Dark:
 
 ![Frame editor with a Mac Dark browser frame and a dark blue-purple background](docs/images/03-dark-frame.jpg)
 
@@ -37,7 +35,7 @@ Frame is currently installed manually as an unpacked extension.
 1. [Download the source ZIP](https://github.com/abayoss/frame-screenshot-extension/archive/refs/heads/main.zip) and extract it. Keep the extracted folder somewhere permanent.
 2. Open `dia://extensions` in Dia or `chrome://extensions` in Chrome.
 3. Enable **Developer mode**, click **Load unpacked**, and select the extracted folder containing `manifest.json`.
-4. Pin **Frame — Screenshot** from the browser’s Extensions menu.
+4. Pin **Frame** from the browser’s Extensions menu.
 5. Open a normal website and click the Frame icon.
 
 To update, replace the files in the same folder, click **Reload** on the extension card, and refresh your website tab.
@@ -55,7 +53,7 @@ If the capture shortcut is already taken, change it at `dia://extensions/shortcu
 
 ## Current limits
 
-This is an early MVP. It captures the **visible viewport**, with optional decorative browser chrome. It does not capture a full scrolling page or offer region selection, annotations, blur, or resizing.
+This is an early version. It captures the visible part of a page, not the whole scrolling page. Region selection, annotations, blur, and resizing aren’t included.
 
 Browser settings, extension stores, and other protected pages cannot show the preview. Try a regular website if the icon shows a `!` badge. Clipboard writes can be unavailable on insecure HTTP pages or under browser policy; use Cmd/Ctrl+S to save a PNG instead.
 
@@ -76,12 +74,12 @@ The preview stylesheet is bundled as a web-accessible extension resource. Read t
 
 ## Feedback and contributions
 
-Missing that screenshot workflow too? [Share a bug or an idea](https://github.com/abayoss/frame-screenshot-extension/issues). For bugs, include your browser version, operating system, and steps to reproduce. Use sample content if you attach screenshots.
+[Report a bug or suggest a change](https://github.com/abayoss/frame-screenshot-extension/issues). For bugs, include your browser version, operating system, and steps to reproduce. Use sample content if you attach screenshots.
 
 The extension uses plain JavaScript, CSS, and Manifest V3, with no build step or external runtime dependencies. Small fixes and usability improvements are welcome.
 
-## Validation
+## Development
 
 Run `node --test tests/*.test.cjs` and `node --check content.js`.
 
-Before release, manually verify in both Chrome and Dia: toolbar and shortcut activation; copy and paste into an image-capable app; download and filename; Escape; repeated captures; keyboard focus; Retina and browser zoom; restricted pages; HTTP clipboard fallback. Browser integration and clipboard behavior have not yet been manually verified. This is an unpacked MVP, not a store-release-certified build.
+Before release, manually verify in both Chrome and Dia: toolbar and shortcut activation; copy and paste into an image-capable app; download and filename; Escape; repeated captures; keyboard focus; Retina and browser zoom; restricted pages; HTTP clipboard fallback. Browser integration and clipboard behavior have not yet been manually verified. This version is installed manually and hasn’t been released through an extension store.
