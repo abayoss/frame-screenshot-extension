@@ -1,0 +1,31 @@
+Name: Frame — Screenshot
+Summary: Capture the visible page in a beautiful frame. Copy or download instantly.
+Category: Productivity
+Language: English
+
+Description:
+Frame turns the visible part of your browser tab into a polished screenshot in seconds.
+
+• Capture from the toolbar or Cmd+Shift+2 / Ctrl+Shift+2.
+• Copy a PNG directly to your clipboard or save with Cmd/Ctrl+S.
+• Adjust curated gradient backgrounds using one continuous color strip.
+• Choose Clean, Mac Light, or Mac Dark browser frames.
+• Add Default, Glass, or Bezel finishes and three padding sizes.
+• Keep screenshot proportions and native capture resolution.
+• Start in a compact popover, then open the editor when you need it.
+
+Screenshots stay on your device. No account, analytics, watermark, or uploads. Only your appearance preferences are saved locally.
+
+Browser-protected pages cannot display the capture overlay. Clipboard availability depends on page security and browser policy; PNG download is available as a fallback.
+
+Single purpose:
+Capture the visible browser tab and locally style, copy, or download its screenshot.
+
+Permission justifications:
+activeTab: Capture the active tab only after the user clicks the extension or invokes its shortcut.
+scripting: Inject the local screenshot preview and controls into the active tab.
+clipboardWrite: Copy the user-requested screenshot PNG to the clipboard. No clipboard reading.
+storage: Remember background, frame, finish, and padding preferences locally. No screenshots are persisted.
+
+Remote code: None. All scripts, styles, icons, and rendering code are bundled locally.
+Data collection: None. Screenshots are processed locally and are never sent to a server.

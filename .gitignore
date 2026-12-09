@@ -1,0 +1,10 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+*.zip
+share/
+store/assets/
+node_modules/
+.env
+.env.*
+!.env.example
